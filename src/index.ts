@@ -80,8 +80,8 @@ class AuraGlowController {
 		this.requestRender?.();
 	}
 
-	decorate(lines: string[], width: number): string[] {
-		if (!this.canDecorate()) return lines;
+	decorate(lines: readonly string[], width: number): string[] {
+		if (!this.canDecorate()) return [...lines];
 		return decorateAuraFrame(lines, width, this.glow);
 	}
 

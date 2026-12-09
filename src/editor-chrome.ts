@@ -84,11 +84,11 @@ function canRenderRoundedFrame(baseLines: readonly string[], width: number): boo
 
 /** Render the compact rounded input frame. */
 export function renderRoundedAuraEditor(
-	baseLines: string[],
+	baseLines: readonly string[],
 	width: number,
 	border: (text: string) => string,
 ): string[] {
-	if (!canRenderRoundedFrame(baseLines, width)) return baseLines;
+	if (!canRenderRoundedFrame(baseLines, width)) return [...baseLines];
 
 	const bottomBorderIndex = findBottomBorderIndex(baseLines);
 	const top = renderTopBorder(width, hasScrollIndicator(baseLines[0] ?? "", "↑"), border);
@@ -255,7 +255,7 @@ function decorateLine(line: string, selected: ReadonlySet<number>, intensity: nu
 }
 
 /** Add Aura color only to frame glyphs. Status and editor content keep their own styling. */
-export function decorateAuraFrame(lines: string[], _width: number, intensity: number): string[] {
+export function decorateAuraFrame(lines: readonly string[], _width: number, intensity: number): string[] {
 	return lines.map((line) => decorateLine(line, frameCharacterIndexes(line), clamp(intensity, 0, 1)));
 }
 
@@ -281,9 +281,9 @@ export function resolveEditorLayerAction<T>(options: {
 }
 
 /** Decorate an existing editor instance without replacing its input or state behavior. */
-export function wrapEditorRenderer<T extends { render(width: number): string[] }>(
+export function wrapEditorRenderer<T extends { render(width: number): readonly string[] }>(
 	editor: T,
-	decorate: (lines: string[], width: number) => string[],
+	decorate: (lines: readonly string[], width: number) => string[],
 ): T {
 	const baseRender = editor.render.bind(editor);
 	editor.render = (width: number): string[] => decorate(baseRender(width), width);
